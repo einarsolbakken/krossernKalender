@@ -60,7 +60,7 @@ function Calendar() {
   }, [lockedFlash]);
 
   useEffect(() => {
-    try { setOpened(JSON.parse(localStorage.getItem("opened-doors") ?? "[]")); } catch { setOpened([]); }
+    try { setOpened(JSON.parse(localStorage.getItem("opened-doors-dec") ?? "[]")); } catch { setOpened([]); }
     setFamilySignedIn(!!getFamilySession());
     void supabase.auth.getSession().then(({ data: { session } }) => { setUserId(session?.user.id ?? null); setReady(true); });
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
@@ -78,7 +78,7 @@ function Calendar() {
     }
     const next = Array.from(new Set([...opened, door.day]));
     setOpened(next);
-    localStorage.setItem("opened-doors", JSON.stringify(next));
+    localStorage.setItem("opened-doors-dec", JSON.stringify(next));
     setActiveIdx(0);
     setVideoOn(false);
     setActive(door);
