@@ -15,9 +15,14 @@ describe("shared family password", () => {
     expect(await verifyFamilySession(token, secret, password, now)).toBe(true);
     expect(await verifyFamilySession(`${token.slice(0, -2)}00`, secret, password, now)).toBe(false);
   });
-  it("expires sessions and revokes them after changing the password", async () => {
+  it("keeps sessions valid across days for 30 days", async () => {
     const token = await issueFamilySession(secret, password, now);
-    expect(await verifyFamilySession(token, secret, password, now + 12 * 60 * 60 * 1000)).toBe(false);
+    expect(await verifyFamilySession(token, secret, password, now + 24 * 60 * 60 * 1000)).toBe(true);
+    expect(await verifyFamilySession(token, secret, password, now + 30 * 24 * 60 * 60 * 1000 - 1000)).toBe(true);
+    expect(await verifyFamilySession(token, secret, password, now + 30 * 24 * 60 * 60 * 1000)).toBe(false);
+  });
+  it("revokes sessions after changing the password", async () => {
+    const token = await issueFamilySession(secret, password, now);
     expect(await verifyFamilySession(token, secret, "changed-test-password", now)).toBe(false);
   });
   it("rejects missing or oversized password inputs", () => {

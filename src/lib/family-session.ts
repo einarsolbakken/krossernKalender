@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const familyPasswordInput = z.object({ password: z.string().min(1).max(256) });
-const SESSION_SECONDS = 12 * 60 * 60;
+const SESSION_SECONDS = 30 * 24 * 60 * 60;
 
 async function signingKey(secret: string, password: string) {
   return crypto.subtle.importKey("raw", new TextEncoder().encode(JSON.stringify([secret, password])), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);

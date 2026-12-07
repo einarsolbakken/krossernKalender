@@ -33,7 +33,7 @@ use the editor.
 - Both server calendar read paths use the Oslo date lock without a review bypass; one new door opens each December day and earlier doors remain open.
 - Owner roles are provisioned only after identifying the intended owner; claim_admin checks existing ownership and never grants it to the first visitor.
 - Pages ships only dist/client from a separate SPA build; private reads use the Lovable-hosted bearer-authenticated calendar endpoint with exact-origin CORS and server-verified family sessions.
-- Shared family passwords are server secrets; the calendar endpoint issues expiring HMAC-signed read-only sessions, bound to the current password so password changes revoke access. Browser session storage contains only the session token, never the password.
+- Shared family passwords are server secrets; the calendar endpoint issues 30-day HMAC-signed read-only sessions bound to the current password so password changes revoke access. Keep only the signed token in browser local storage to survive closed tabs, migrate valid legacy tab sessions, and clear both stores on logout or rejected/expired sessions; never persist the password.
 - Shared family sessions never grant owner roles or development date bypass; owner uploads retain separate Lovable account authentication and role checks. Private storage remains owner-only and image links expire after five minutes.
 - Stage Pages files from Nitro's .output/public into dist/client after recursive safety checks; never copy .output/server, because Pages must contain only browser files.
 - Set the SPA maskPath to the same repository base path as the router and asset base; rendering the shell at / outside that base creates an initial not-found state and hydration mismatch.

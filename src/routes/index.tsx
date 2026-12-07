@@ -54,6 +54,13 @@ function Calendar() {
   const [videoOn, setVideoOn] = useState(false);
 
   useEffect(() => {
+    if (query.error && familySignedIn && !getFamilySession()) {
+      setFamilySignedIn(false);
+      setActive(null);
+    }
+  }, [query.error, familySignedIn]);
+
+  useEffect(() => {
     if (!lockedFlash) return;
     const timer = setTimeout(() => setLockedFlash(null), 1600);
     return () => clearTimeout(timer);
